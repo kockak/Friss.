@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="Friss — közösségi app: képek, videók, posztok, story-k és Reels egy helyen, sötét editorial stílusban.">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <title>Friss</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<!-- ===== Bejelentkezés: split layout ===== -->
+<div class="auth-wrap" id="authView" style="display:none">
+  <div class="auth-brand">
+    <div class="big-logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5v0c-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z" fill="#c6f24e"/></svg>
+      <span class="brand-word">Friss<span class="dot">.</span></span>
+    </div>
+    <div class="pitch">
+      <h2>Kép. Videó.<br><em>Poszt.</em> Reels.<br>Story.</h2>
+      <p>Képek, videók, story-k és Reels — sötétben, gyorsan, felesleges körök nélkül.</p>
+    </div>
+    <div class="foot">Friss Social · 2026 · Készítve a következő generációnak</div>
+  </div>
+  <div class="auth-side">
+    <div class="auth-card">
+      <span class="kicker">/// Belépés</span>
+      <h1 id="authTitle">Üdv újra.</h1>
+      <p class="tagline" id="authTag">Jelentkezz be a fiókodba, és görgess tovább.</p>
+      <div class="form-err" id="authErr"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label>Felhasználónév</label>
+          <input type="text" id="loginUser" autocomplete="username" placeholder="demo" required>
+        </div>
+        <div class="field">
+          <label>Jelszó</label>
+          <input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••" required>
+        </div>
+        <button class="btn" type="submit">Belépés →</button>
+      </form>
+
+      <form id="registerForm" style="display:none">
+        <div class="field">
+          <label>Felhasználónév</label>
+          <input type="text" id="regUser" autocomplete="username" placeholder="3-20 kisbetű/szám/._" required>
+        </div>
+        <div class="field">
+          <label>Megjelenő név</label>
+          <input type="text" id="regName" autocomplete="name" placeholder="Anna Nagy" required>
+        </div>
+        <div class="field">
+          <label>E-mail</label>
+          <input type="email" id="regEmail" autocomplete="email" placeholder="te@pelda.hu" required>
+        </div>
+        <div class="field">
+          <label>Jelszó</label>
+          <input type="password" id="regPass" autocomplete="new-password" placeholder="Legalább 6 karakter" required>
+        </div>
+        <div class="field">
+          <label>Jelszó megerősítése</label>
+          <input type="password" id="regPass2" autocomplete="new-password" placeholder="Írd be újra" required>
+        </div>
+        <div class="field">
+        </div>
+        <label class="chk">
+          <input type="checkbox" id="regTerms">
+          <span>Elolvastam és elfogadom az <a href="/aszf" target="_blank" rel="noopener">ÁSZF-et</a> és az <a href="/adatvedelem" target="_blank" rel="noopener">Adatvédelmi tájékoztatót</a>.</span>
+        </label>
+        <button class="btn" type="submit">Fiók létrehozása →</button>
+      </form>
+
+      <p class="auth-switch" id="authSwitch">
+        Nincs fiókod? <b data-go="register">Regisztrálj</b>
+      </p>
+      <p class="auth-dl"><a href="/letoltes">⬇ App letöltése (Windows / PWA)</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Fő alkalmazás ===== -->
+<div class="layout" id="appView" style="display:none">
+
+  <!-- Bal oldali menü (asztali) -->
+  <aside class="sidebar">
+    <div class="side-logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5v0c-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z" fill="#c6f24e"/></svg>
+      <span class="brand-word">Friss<span class="dot">.</span></span>
+    </div>
+
+    <form class="side-search" id="sideSearchForm">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="sideSearchInput" placeholder="KERESÉS…" autocomplete="off">
+    </form>
+
+    <button class="nav-item active" data-nav="feed">
+      <span class="idx">01</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+      Főoldal
+    </button>
+    <button class="nav-item" data-nav="search">
+      <span class="idx">02</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      Keresés
+    </button>
+    <button class="nav-item" data-nav="reels">
+      <span class="idx">03</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18"/><path d="m10 12 5 3-5 3z"/></svg>
+      Reels
+    </button>
+    <button class="nav-item" data-nav="upload">
+      <span class="idx">04</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+      Új poszt
+    </button>
+    <button class="nav-item" data-nav="profile">
+      <span class="idx">05</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      Profil
+    </button>
+    <button class="nav-item" data-nav="chat">
+      <span class="idx">06</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+      Üzenetek
+      <span class="nav-badge" id="chatBadge" hidden></span>
+    </button>
+    <button class="nav-item" data-nav="notifications" id="notifNavBtn">
+      <span class="idx">07</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      Értesítések
+      <span class="nav-badge" id="notifBadge" hidden></span>
+    </button>
+    <button class="nav-item" data-nav="admin" id="adminNavBtn" style="display:none">
+      <span class="idx">08</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.4-3.4 8.4-8 9.5C7.4 20.4 4 16.4 4 12V7l8-4z"/><path d="m9 12 2 2 4-4"/></svg>
+      Admin
+    </button>
+    <button class="nav-item" data-nav="settings">
+      <span class="idx">09</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Beállítások
+    </button>
+    <button class="nav-item" id="installBtn" style="display:none">
+      <span class="idx">+</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 20h14"/></svg>
+      Telepítés
+    </button>
+    <a class="nav-item" href="/letoltes">
+      <span class="idx">↓</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 20h16"/></svg>
+      Letöltés
+    </a>
+    <div class="nav-sep"></div>
+    <button class="nav-item" id="logoutBtn">
+      <span class="idx">10</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+      Kijelentkezés
+    </button>
+
+    <div class="side-user" data-nav="profile">
+      <span class="avatar sm" id="sideAvatar">?</span>
+      <div class="who"><b id="sideName">…</b><span id="sideUser">@…</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- Mobil fejléc -->
+    <div class="mobile-top">
+      <span class="brand-word">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5v0c-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z" fill="#c6f24e"/></svg>
+        Friss<span class="dot" style="color:var(--lime)">.</span>
+      </span>
+      <form class="side-search" id="mobileSearchForm">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="mobileSearchInput" placeholder="KERESÉS…" autocomplete="off">
+      </form>
+      <button class="bell-btn" data-nav="chat" aria-label="Üzenetek">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+        <span class="nav-badge" id="chatBadgeM" hidden></span>
+      </button>
+      <button class="bell-btn" data-nav="notifications" aria-label="Értesítések">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="nav-badge" id="notifBadgeM" hidden></span>
+      </button>
+    </div>
+
+    <!-- ===== Főoldal ===== -->
+    <section class="view active" id="view-feed">
+      <div class="view-head">
+        <div class="row">
+          <div>
+            <span class="kicker">/// 01 — Hírfolyam</span>
+            <h1>Legfrissebb</h1>
+          </div>
+          <button class="btn ghost small" id="refreshFeed">Frissítés ↻</button>
+        </div>
+      </div>
+      <div class="stories" id="storiesBar"></div>
+      <div id="feedList"></div>
+    </section>
+
+    <!-- ===== Keresés ===== -->
+    <section class="view" id="view-search">
+      <div class="view-head">
+        <span class="kicker">/// 02 — Keresés</span>
+        <h1>Keresés</h1>
+      </div>
+      <form class="search-input-big" id="bigSearchForm">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="bigSearchInput" placeholder="FELHASZNÁLÓ VAGY POSZT…" autocomplete="off">
+      </form>
+      <div id="searchResults">
+        <div class="empty">
+          <span class="big">/// Üres</span>
+          <b>Keress embereket és posztokat</b>
+          <p>Írj be egy nevet, felhasználónév vagy kulcsszót a posztokban.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Reels ===== -->
+    <section class="view" id="view-reels">
+      <div class="reels-head">
+        <h1>Reels</h1>
+        <button class="mute-btn" id="muteBtn" title="Hang be/ki">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="muteIcon"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+        </button>
+      </div>
+      <div class="reels-scroll" id="reelsScroll"></div>
+    </section>
+
+    <!-- ===== Feltöltés ===== -->
+    <section class="view" id="view-upload">
+      <div class="view-head">
+        <span class="kicker">/// 04 — Közzététel</span>
+        <h1>Új poszt</h1>
+        <span class="sub">Kép, videó vagy szöveg — ahogy esik.</span>
+      </div>
+      <div class="upload-card">
+        <div class="form-err" id="uploadErr"></div>
+        <div class="drop-zone" id="dropZone">
+          <div class="big">＋</div>
+          <p>Húzd ide a fájlt, vagy <b>tallózás</b></p>
+          <p class="hint">jpg · png · webp · gif · mp4 · webm — max 200 MB</p>
+        </div>
+        <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+        <div class="preview-box" id="previewBox" style="display:none">
+          <button class="rm" id="removeFile">Eltávolítás ✕</button>
+          <div id="previewMedia"></div>
+        </div>
+        <textarea id="captionInput" placeholder="Írj valamit… (#hashtag és @említés is mehet)" maxlength="2000"></textarea>
+        <div class="upload-row">
+          <span class="char-count" id="charCount">0 / 2000</span>
+          <button class="btn" id="submitPost" style="width:auto">Megosztás →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Profil ===== -->
+    <section class="view" id="view-profile">
+      <div id="profileContent"></div>
+    </section>
+
+    <!-- ===== Admin ===== -->
+    <section class="view" id="view-admin">
+      <div class="view-head">
+        <div class="row">
+          <div>
+            <span class="kicker">/// 08 — Admin</span>
+            <h1>Vezérlőpult</h1>
+          </div>
+          <button class="btn ghost small" id="adminRefresh">Frissítés ↻</button>
+        </div>
+      </div>
+      <div id="adminContent"></div>
+    </section>
+
+    <!-- ===== Értesítések ===== -->
+    <section class="view" id="view-notifications">
+      <div class="view-head">
+        <div class="row">
+          <div>
+            <span class="kicker">/// 07 — Értesítések</span>
+            <h1>Mi történt</h1>
+          </div>
+          <button class="btn ghost small" id="notifReadAll">Mind olvasott ✓</button>
+        </div>
+      </div>
+      <div id="notifList"></div>
+    </section>
+
+    <!-- ===== Üzenetek ===== -->
+    <section class="view" id="view-chat">
+      <div class="view-head">
+        <div class="row">
+          <div>
+            <span class="kicker">/// 06 — Üzenetek</span>
+            <h1>CHATEK</h1>
+          </div>
+          <button class="btn ghost small" id="qrOpenBtn">QR-kód</button>
+        </div>
+      </div>
+      <div class="chat-wrap">
+        <div class="chat-list" id="chatList">
+          <div class="empty"><span class="big">/// Betöltés…</span></div>
+        </div>
+        <div class="chat-thread" id="chatThread">
+          <div class="empty"><span class="big">/// Üzenetek</span><b>Válassz egy beszélgetést</b>
+            <p>Keress barátot névvel a keresőben, vagy olvasd be a QR-kódját.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Beállítások ===== -->
+    <section class="view" id="view-settings">
+      <div class="view-head">
+        <span class="kicker">/// 09 — Beállítások</span>
+        <h1>BEÁLLÍTÁSOK</h1>
+      </div>
+      <div class="set-list">
+        <div class="set-card">
+          <div class="set-txt"><b>Profil és jelszó</b><p>Név, bemutatkozás, e-mail, jelszócsere, profilkép</p></div>
+          <button class="btn ghost small" id="setProfileBtn">Szerkesztés</button>
+        </div>
+        <div class="set-card">
+          <div class="set-txt"><b>Adatvédelem és jogszabály</b><p>Milyen adatot kezelünk, mik a jogaid</p></div>
+          <div class="set-links">
+            <a href="/aszf" target="_blank" rel="noopener">ÁSZF</a>
+            <a href="/adatvedelem" target="_blank" rel="noopener">Adatvédelem</a>
+          </div>
+        </div>
+        <div class="set-card">
+          <div class="set-txt"><b>Alkalmazás</b><p>Friss 1.0 · asztali app, PWA telepítés</p></div>
+          <a class="btn ghost small" href="/letoltes">Letöltés</a>
+        </div>
+        <div class="set-card">
+          <div class="set-txt"><b>Fiók törlése</b><p>Mindent visszavonhatatlanul eltávolít (GDPR)</p></div>
+          <button class="btn danger small" id="setDeleteBtn">Törlés</button>
+        </div>
+        <div class="set-card">
+          <div class="set-txt"><b>Munkamenet</b><p id="setSessionUser">Bejelentkezve</p></div>
+          <button class="btn ghost small" id="setLogoutBtn">Kijelentkezés</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alsó nav (mobil) -->
+  <nav class="bottom-nav">
+    <button data-nav="feed" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+      Főoldal
+    </button>
+    <button data-nav="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      Keresés
+    </button>
+    <button data-nav="upload" class="plus">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button data-nav="reels">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18"/><path d="m10 12 5 3-5 3z"/></svg>
+      Reels
+    </button>
+    <button data-nav="profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+      Profil
+    </button>
+  </nav>
+</div>
+
+<!-- ===== Story nézegető ===== -->
+<div id="storyViewer">
+  <button class="story-nav left" id="storyPrev" aria-label="Előző">‹</button>
+  <div class="story-stage" id="storyStage">
+    <div class="story-bars" id="storyBars"></div>
+    <div class="story-top" id="storyTop"></div>
+    <button class="story-tap prev" id="storyTapPrev"></button>
+    <button class="story-tap next" id="storyTapNext"></button>
+    <button class="story-close" id="storyClose">✕</button>
+  </div>
+  <button class="story-nav right" id="storyNext" aria-label="Következő">›</button>
+</div>
+
+<!-- QR modal (barátkeresés) -->
+<div class="modal-bg" id="qrModal">
+  <div class="modal">
+    <h3>QR-kód</h3>
+    <p class="qr-sub">A kódodat olvassák be a barátaid — vagy te olvasd be az övét, és máris ott a profilja.</p>
+    <div class="qr-img-box"><img id="qrImg" alt="QR-kód" hidden></div>
+    <div id="qrScanBox" hidden>
+      <video id="qrVideo" playsinline autoplay muted></video>
+      <p class="qr-sub">Illeszd a kódot a képernyő közepére…</p>
+    </div>
+    <div class="form-err" id="qrErr"></div>
+    <div class="row">
+      <button class="btn ghost" type="button" id="qrScanBtn">Beolvasás 📷</button>
+      <button class="btn" type="button" data-close-modal="qrModal">Kész</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bejelentés modal (poszt vagy fiók) -->
+<div class="modal-bg" id="reportModal">
+  <div class="modal">
+    <h3>⚑ Bejelentés</h3>
+    <p class="qr-sub" id="reportTarget">…</p>
+    <div class="field">
+      <label>Mi a probléma?</label>
+      <textarea id="reportReason" rows="3" maxlength="500" placeholder="Írd le röviden…"></textarea>
+    </div>
+    <div class="form-err" id="reportErr"></div>
+    <div class="row">
+      <button class="btn ghost" type="button" data-close-modal="reportModal">Mégse</button>
+      <button class="btn danger" type="button" id="reportSubmit">Bejelentés elküldése</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hívás modal (bejövő / kimenő / aktív) -->
+<div class="modal-bg noclose" id="callModal">
+  <div class="call-box">
+    <div id="callIncoming" hidden>
+      <span class="kicker">/// BEJÖVŐ HÍVÁS</span>
+      <div class="call-avatar" id="callIncomingAvatar">?</div>
+      <h3 id="callIncomingName">…</h3>
+      <p class="qr-sub" id="callIncomingKind">Bejövő hívás</p>
+      <div class="call-actions">
+        <button class="call-btn accept" id="callAcceptBtn" title="Elfogadás">✓</button>
+        <button class="call-btn reject" id="callRejectBtn" title="Elutasítás">✗</button>
+      </div>
+    </div>
+    <div id="callOutgoing" hidden>
+      <span class="kicker">/// HÍVÁS FOLYAMATBAN</span>
+      <div class="call-avatar" id="callOutAvatar">?</div>
+      <h3 id="callOutName">…</h3>
+      <p class="qr-sub" id="callOutState">Cseng…</p>
+      <div class="call-actions">
+        <button class="call-btn reject" id="callCancelBtn" title="Megszakítás">✗</button>
+      </div>
+    </div>
+    <div id="callActive" hidden>
+      <div class="call-videos">
+        <video id="callRemote" autoplay playsinline></video>
+        <video id="callLocal" autoplay playsinline muted></video>
+      </div>
+      <div class="call-meta">
+        <b id="callName">…</b>
+        <span id="callTimer">00:00</span>
+        <span class="call-kind" id="callKindLbl"></span>
+      </div>
+      <div class="call-actions">
+        <button class="call-btn" id="callMuteBtn" title="Némítás">🎙</button>
+        <button class="call-btn" id="callCamBtn" title="Kamera ki/be">📷</button>
+        <button class="call-btn reject" id="callHangBtn" title="Befejezés">✕</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Komment modal -->
+<div class="modal-bg" id="commentsModal">
+  <div class="modal">
+    <h3 id="commentsTitle">Hozzászólások</h3>
+    <div id="commentsList"></div>
+    <form class="cmt-form" id="modalCmtForm" style="margin-top:14px">
+      <span class="avatar sm" id="cmtAvatar">?</span>
+      <input type="text" id="modalCmtInput" placeholder="Írj egy hozzászólást…" maxlength="1000">
+      <button class="btn small" type="submit">Küldés</button>
+    </form>
+  </div>
+</div>
+
+<!-- Profil szerkesztése -->
+<div class="modal-bg" id="editProfileModal">
+  <div class="modal">
+    <h3>Profil szerkesztése</h3>
+    <form id="editProfileForm">
+      <div class="field">
+        <label>Megjelenő név</label>
+        <input type="text" id="editName" maxlength="60" required>
+      </div>
+      <div class="field">
+        <label>Bemutatkozás</label>
+        <textarea id="editBio" rows="3" maxlength="200" placeholder="Írj magadról pár szót…"></textarea>
+      </div>
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" id="editEmail" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label>Új jelszó (opcionális)</label>
+        <input type="password" id="editPass" autocomplete="new-password" placeholder="Hagyd üresen, ha nem cseréled — min. 8 karakter">
+      </div>
+      <div class="form-err" id="editProfileErr"></div>
+      <div class="row">
+        <button class="btn ghost" type="button" data-close-modal="editProfileModal">Mégse</button>
+        <button class="btn" type="submit">Mentés</button>
+      </div>
+      <button class="btn danger full" type="button" id="deleteAccountBtn">Fiók törlése…</button>
+    </form>
+  </div>
+</div>
+
+<!-- Poszt szerkesztése -->
+<div class="modal-bg" id="editPostModal">
+  <div class="modal">
+    <h3>Poszt szerkesztése</h3>
+    <form id="editPostForm">
+      <textarea id="editPostCaption" rows="5" maxlength="2000" placeholder="Írj valamit…"></textarea>
+      <div class="form-err" id="editPostErr"></div>
+      <div class="row">
+        <button class="btn ghost" type="button" data-close-modal="editPostModal">Mégse</button>
+        <button class="btn" type="submit">Mentés</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Követő / követett lista -->
+<div class="modal-bg" id="userListModal">
+  <div class="modal">
+    <h3 id="userListTitle">Követők</h3>
+    <div id="userListBody"></div>
+    <div class="row">
+      <button class="btn ghost" type="button" data-close-modal="userListModal">Bezárás</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profilkép feltöltő -->
+<input type="file" id="avatarInput" accept="image/*" hidden>
+
+<div id="toast"></div>
+
+<script src="/vendor/jsQR.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

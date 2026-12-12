@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adatvédelem — Friss</title>
+<link rel="stylesheet" href="/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0b; color: #f2f2f0; font-family: 'Space Grotesk', system-ui, sans-serif;
+         line-height: 1.65; padding: 48px 18px 64px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .kicker { font-family: 'IBM Plex Mono', monospace; font-size: .72rem; letter-spacing: .22em;
+            color: #c6f24e; text-transform: uppercase; margin-bottom: 14px; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 10px; }
+  .meta { font-family: 'IBM Plex Mono', monospace; font-size: .75rem; color: #6d6d6a; margin-bottom: 34px; }
+  h2 { font-size: 1.12rem; margin: 30px 0 10px; color: #c6f24e; letter-spacing: -.01em; }
+  p, li { color: #b9b9b6; font-size: .93rem; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 5px 0; }
+  strong { color: #f2f2f0; }
+  .note { background: #131315; border: 1px solid #232326; border-left: 3px solid #c6f24e;
+          border-radius: 10px; padding: 14px 16px; margin: 22px 0; font-size: .88rem; color: #9a9a97; }
+  footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid #232326;
+           font-family: 'IBM Plex Mono', monospace; font-size: .75rem; color: #555555; }
+  footer a { color: #c6f24e; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="kicker">/// GDPR</span>
+  <h1>Adatvédelmi tájékoztató</h1>
+  <p class="meta">hatályos: 2026. december 11. · verzió 1.0</p>
+
+  <p>Jelen tájékoztató leírja, hogy a <strong>Friss</strong> szolgáltatás üzemeltetője (a továbbiakban: <strong>Adatkezelő</strong>) milyen személyes adatokat kezel, milyen céllal, és mik a felhasználó jogai az EU Általános Adatvédelmi Rendelete (GDPR) alapján.</p>
+
+  <div class="note">Adatkezelő: a <strong>Friss üzemeltetője</strong> (a szerver üzemeltetője). Kapcsolat: az üzemeltető elérhetőségén keresztül. A dokumentum sablon jellegű: saját adataid szerint igazíthatod.</div>
+
+  <h2>1. Milyen adatokat kezelünk?</h2>
+  <ul>
+    <li><strong>Regisztrációs adatok:</strong> felhasználónév, megjelenő név, e-mail cím, jelszó (titkosított hash formájában — a szolgáltató a jelszót nem látja).</li>
+    <li><strong>Tartalmi adatok:</strong> a felhasználó által közzétett posztok, képek, videók, story-k, kommentek, lájkok, követések, mentések.</li>
+    <li><strong>Működési adatok:</strong> IP-cím — kizárólag a bejelentkezési próbálkozások korlátozásához és a visszaélések megelőzéséhez, ideiglenesen; valamint technikai naplóbejegyzések.</li>
+    <li><strong>Technikai adat:</strong> a böngésző helyi tárolójában elhelyezett munkamenet-jelző (token), amely a bejelentkezett állapotot őrzi (30 nap).</li>
+  </ul>
+
+  <h2>2. Miért kezeljük az adatokat? (jogalap és cél)</h2>
+  <ul>
+    <li><strong>A szolgáltatás nyújtása</strong> (posztolás, követés, értesítések) — a szerződés teljesítése (GDPR 6. cikk (1) bekezdés b) pont).</li>
+    <li><strong>Biztonság, visszaélés-megelőzés</strong> (brute-force védelem, robotok kiszűrése) — jogos érdek (GDPR 6. cikk (1) bekezdés f) pont).</li>
+    <li><strong>Tartalom megjelenítése</strong> a szolgáltatásban — a felhasználó hozzájárulása a feltöltéssel.</li>
+  </ul>
+
+  <h2>3. Kik kapják meg az adatokat?</h2>
+  <p>Az adatok kizárólag a <strong>szolgáltató szerverén</strong> tárolódnak. Nem adunk át adatot hirdetési hálózatoknak, profilkészítő cégeknek vagy harmadik feleknek, és nem értékesítünk adatot. Adatfeldolgozóként kizárólag a szerver üzemeltetője (tárhelyszolgáltató) jár el. Közösségi média-widgetek és követőkódok nincsenek.</p>
+
+  <h2>4. Süti (cookie)</h2>
+  <p>Hirdetési vagy követő sütit nem használunk. A munkamenet a böngésző helyi tárolójában (localStorage) tárolt jelzőként jelenik meg, amely a ki jelentkezett be, nem reklámozási célú.</p>
+
+  <h2>5. Tárolási idő</h2>
+  <p>Az adatokat a fiók fennállásáig tároljuk. A fiók törlésével minden személyes adat és tartalom véglegesen törlődik (lásd: törléshez való jog). A napló- és biztonsági adatok a szükséges ideig, legfeljebb a határidők lejártáig megőrzésre kerülhetnek.</p>
+
+  <h2>6. A felhasználó jogai</h2>
+  <ul>
+    <li><strong>Tájékoztatás és hozzáférés:</strong> kérheted, milyen adataidat kezeljük.</li>
+    <li><strong>Helyesbítés:</strong> pontatlan adatok javítása (Profil → Szerkesztés).</li>
+    <li><strong>Törlés:</strong> fiókod és adataid törlése (Profil → Szerkesztés → Fiók törlése), kérésre az üzemeltetőtől is.</li>
+    <li><strong>Tiltakozás:</strong> jogos érdeken alapuló adatkezelés ellen.</li>
+    <li><strong>Adathordozhatóság:</strong> adataid géppel olvasható formában kérheted.</li>
+  </ul>
+  <p>Igénylés: a szolgáltató elérhetőségén keresztül. Jogorvoslat: <strong>NAIH</strong> (Nemzeti Adatvédelmi és Információszabadság Hatóság — naih.hu, +36-1-391-1400).</p>
+
+  <h2>7. Adatvédelmi incidens</h2>
+  <p>Adatvédelmi incidens esetén a szolgáltató indokolatlan késedelem nélkül, legfeljebb 72 órán belül bejelentést tesz a felügyeleti hatóságnak; szükség esetén értesíti az érintetteket.</p>
+
+  <h2>8. Gyermekek</h2>
+  <p>A szolgáltatás 16 éven aluli személyek számára nem ajánlott és nem célzott.</p>
+
+  <h2>9. Módosítás</h2>
+  <p>A tájékoztató frissíthető; a hatályos verzió dátuma a dokumentum tetején olvasható. A lényeges változásokról a felhasználókat igyekszik értesíteni a szolgáltató.</p>
+
+  <footer>
+    <a href="/aszf">ÁSZF →</a> · <a href="/letoltes">Letöltés</a> · <a href="/">← Vissza az apphoz</a>
+  </footer>
+</div>
+</body>
+</html>
