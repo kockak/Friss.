@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: friss-kozossegi-app
+    runtime: node
+    plan: starter
+    rootDir: .
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    disk:
+      name: friss-persistent-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRISS_DATA_DIR
+        value: /var/data/data
+      - key: FRISS_UPLOAD_DIR
+        value: /var/data/uploads
+      - key: JWT_SECRET
+        generateValue: true
